@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Chrome AI Code Mentor",
+  "version": "1.0",
+  "description": "Real-time AI coding mentor powered by Chrome's Gemini",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["*://github.com/*", "*://codepen.io/*", "*://jsfiddle.net/*", "*://codesandbox.io/*", "*://replit.com/*"],
+      "js": ["mentor.js"],
+      "css": ["mentor.css"]
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html"
+  }
+}
